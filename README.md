@@ -5,6 +5,8 @@
 
 Token bucket and sliding window counter rate limiters with an injectable clock, a pluggable store, a bounded in-memory store and standard 429 headers.
 
+`MemoryStore` is the only store included: there is no Redis adapter, so a shared limit needs your own `RateLimitStore`.
+
 ## Problem
 
 APIs need per-client limits to protect themselves, and naive fixed-window counters allow double bursts at window edges. This library implements token bucket and sliding window counter arithmetic, exact retry hints (`retryAfterMs`) and standard `RateLimit-*` and `Retry-After` response headers. It works in memory through the bundled `MemoryStore` or on a shared backend through a small `RateLimitStore` interface.
